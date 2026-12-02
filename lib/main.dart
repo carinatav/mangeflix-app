@@ -11,13 +11,13 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   // Se já existe um token salvo, abre direto no catálogo.
   final logado = await ApiService().tokenSalvo() != null;
-  runApp(MangeFlixApp(rotaInicial: logado ? Rotas.filmes : Rotas.login));
+  runApp(MangeFlixApp(logado: logado));
 }
 
 class MangeFlixApp extends StatelessWidget {
-  const MangeFlixApp({super.key, this.rotaInicial = Rotas.login});
+  const MangeFlixApp({super.key, this.logado = false});
 
-  final String rotaInicial;
+  final bool logado;
 
   @override
   Widget build(BuildContext context) {
@@ -25,7 +25,8 @@ class MangeFlixApp extends StatelessWidget {
       title: 'MangeFlix',
       debugShowCheckedModeBanner: false,
       theme: temaMangeFlix(),
-      initialRoute: rotaInicial,
+      // Tela inicial: catálogo (se já logado) ou login
+      home: logado ? const MoviesScreen() : const LoginScreen(),
       routes: {
         Rotas.login: (_) => const LoginScreen(),
         Rotas.cadastro: (_) => const CadastroScreen(),
