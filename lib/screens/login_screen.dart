@@ -128,9 +128,9 @@ class _LoginScreenState extends State<LoginScreen> {
                           : const Text('Entrar'),
                     ),
                     const SizedBox(height: 16),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
+                  Wrap(
+                      alignment: WrapAlignment.center,
+                      crossAxisAlignment: WrapCrossAlignment.center,  children: [
                         const Text('Novo por aqui?', style: TextStyle(color: Cores.textoSuave)),
                         TextButton(
                           onPressed: _carregando
