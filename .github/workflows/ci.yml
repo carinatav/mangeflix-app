@@ -1,0 +1,36 @@
+name: CI/CD App Flutter
+
+on:
+  push:
+    branches: [master, dev]
+  pull_request:
+    branches: [master, dev]
+
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - name: Análise estática
+        run: flutter analyze --no-fatal-infos
+      - name: Testes
+        run: flutter test
+
+  build-ios:
+    # "CD": compila o app iOS (sem assinatura) na branch master
+    needs: testes
+    if: github.ref == 'refs/heads/master'
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter create --platforms=ios --org br.senai.mangeflix --project-name mangeflix_app .
+      - run: flutter build ios --release --no-codesign
