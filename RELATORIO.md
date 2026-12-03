@@ -100,7 +100,7 @@ python manage.py migrate
 ```
 
 A migração `filmes/migrations/0002_carregar_filmes.py` cadastra automaticamente os filmes do JSON de referência
-(`https://raw.githubusercontent.com/danielvieira95/DESM-2/master/filmes.json`) mais 5 filmes extras.
+(`https://raw.githubusercontent.com/danielvieira95/DESM-2/master/filmes.json`) mais 5 comédias extras (Se Beber, Não Case!, As Branquelas, Gente Grande, Superbad: É Hoje e Minha Mãe é uma Peça).
 Também é possível reimportar direto do GitHub:
 
 ```bash
@@ -189,9 +189,9 @@ $ curl -X POST http://localhost:8000/api/token/ -d '{"username":"ana_app","passw
 
 $ curl http://localhost:8000/api/filmes/
 [ ... 12 filmes ..., {
-  "id": 10, "titulo": "O Rei Leão", "genero": "Animação, Musical",
-  "ano_lancamento": 1994, "duracao": "1h28min", "nota": "4.9",
-  "imagem": "http://localhost:8000/static/filmes/posters/o-rei-leao.png", ... } ]
+  "id": 13, "titulo": "Se Beber, Não Case!", "genero": "Comédia",
+  "ano_lancamento": 2009, "duracao": "1h40min", "nota": "4.5",
+  "imagem": "https://m.media-amazon.com/images/M/...jpg", ... } ]
 ```
 
 **Testes automatizados** (`python manage.py test -v 2`) — log da execução:
@@ -206,6 +206,7 @@ test_remover_favorito ... ok
 test_usuario_ignorado_no_corpo_da_requisicao ... ok
 test_catalogo_tem_pelo_menos_10_filmes ... ok
 test_detalhe_filme ... ok
+test_filmes_novos_no_catalogo ... ok
 test_imagem_relativa_vira_url_absoluta ... ok
 test_normaliza_json_do_professor ... ok
 test_cadastro_mobile_gera_username_pelo_email ... ok
@@ -218,7 +219,7 @@ test_endpoint_token_mobile ... ok
 test_login_com_email ... ok
 test_login_com_usuario ... ok
 ----------------------------------------------------------------------
-Ran 21 tests in 4.5s
+Ran 22 tests in 4.5s
 OK
 ```
 
